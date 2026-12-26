@@ -49,6 +49,11 @@ GOOGLE_API_KEY="your_google_api_key"
 CLIPDROP_API_KEY="your_clipdrop_api_key"
 ```
 
+The bot uses `gemini-3.6-flash` by default. To use a different model, set
+`GOOGLE_AI_MODEL` in `.env` and restart the bot. Choose a model that supports
+[function calling](https://ai.google.dev/gemini-api/docs/function-calling)
+so the bot can use its tools.
+
 You can obtain the required API keys from:
 
 - Discord Token: [Discord Developer Portal](https://discord.com/developers/applications)

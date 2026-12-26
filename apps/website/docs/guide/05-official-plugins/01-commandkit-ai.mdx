@@ -89,7 +89,9 @@ const google = createGoogleGenerativeAI({
 
 configureAI({
   selectAiModel: async (ctx, message) => ({
-    model: google.languageModel('gemini-2.0-flash'),
+    model: google.languageModel(
+      process.env.GOOGLE_AI_MODEL?.trim() || 'gemini-3.6-flash',
+    ),
     maxSteps: 5,
     temperature: 0.7,
   }),
@@ -164,7 +166,9 @@ configureAI({
     // Use different models for different contexts
     if (message.member?.permissions.has('Administrator')) {
       return {
-        model: google.languageModel('gemini-2.0-flash'),
+        model: google.languageModel(
+          process.env.GOOGLE_ADMIN_MODEL?.trim() || 'gemini-3.6-flash',
+        ),
         maxSteps: 10,
         temperature: 0.6,
       };
@@ -172,7 +176,9 @@ configureAI({
 
     // Default model for regular users
     return {
-      model: google.languageModel('gemini-1.5-flash'),
+      model: google.languageModel(
+        process.env.GOOGLE_AI_MODEL?.trim() || 'gemini-3.6-flash',
+      ),
       maxSteps: 5,
       temperature: 0.7,
     };
@@ -290,7 +296,7 @@ configureAI({
   disableBuiltInTools: true,
 
   selectAiModel: async (ctx, message) => ({
-    model: google.languageModel('gemini-2.0-flash'),
+    model: google.languageModel('gemini-3.6-flash'),
     maxSteps: 5,
     temperature: 0.7,
     // Manually add only the tools you need
@@ -356,7 +362,7 @@ import { getWeather } from './tools/weather';
 
 configureAI({
   selectAiModel: async (ctx, message) => ({
-    model: google.languageModel('gemini-2.0-flash'),
+    model: google.languageModel('gemini-3.6-flash'),
     tools: {
       getWeather, // Add your custom tools here
     },
@@ -435,7 +441,7 @@ configureAI({
 
     // Default to Google Gemini
     return {
-      model: google.languageModel('gemini-2.0-flash'),
+      model: google.languageModel('gemini-3.6-flash'),
       maxSteps: 5,
     };
   },
@@ -557,7 +563,7 @@ const isDevelopment = process.env.NODE_ENV === 'development';
 configureAI({
   selectAiModel: async (ctx, message) => ({
     model: google.languageModel(
-      isDevelopment ? 'gemini-1.5-flash' : 'gemini-2.0-flash',
+      process.env.GOOGLE_AI_MODEL?.trim() || 'gemini-3.6-flash',
     ),
     maxSteps: isDevelopment ? 3 : 8,
     temperature: isDevelopment ? 0.8 : 0.6,

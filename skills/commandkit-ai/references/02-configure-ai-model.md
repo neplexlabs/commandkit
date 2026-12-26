@@ -31,7 +31,9 @@ const google = createGoogleGenerativeAI({
 
 configureAI({
   selectAiModel: async () => ({
-    model: google.languageModel('gemini-2.0-flash'),
+    model: google.languageModel(
+      process.env.GOOGLE_AI_MODEL?.trim() || 'gemini-3.6-flash',
+    ),
     maxSteps: 5,
     temperature: 0.7,
   }),

@@ -6,7 +6,9 @@ const google = createGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_API_KEY,
 });
 
-const model = google.languageModel('gemini-2.0-flash');
+const model = google.languageModel(
+  process.env.GOOGLE_AI_MODEL?.trim() || 'gemini-3.6-flash',
+);
 
 configureAI({
   async selectAiModel() {
