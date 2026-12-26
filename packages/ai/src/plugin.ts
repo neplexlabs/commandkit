@@ -43,7 +43,7 @@ export interface AiConfig<T extends ToolParameterType = ToolParameterType> {
  * configureAI({
  *   disableBuiltInTools: true,
  *   selectAiModel: async (ctx, message) => ({
- *     model: google.languageModel('gemini-2.0-flash'),
+ *     model: google.languageModel('gemini-3.6-flash'),
  *     // Only include specific built-in tools
  *     tools: {
  *       getAvailableCommands: defaultTools.getAvailableCommands,
