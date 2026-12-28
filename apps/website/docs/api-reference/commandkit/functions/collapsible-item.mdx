@@ -1,0 +1,42 @@
+---
+title: "CollapsibleItem"
+isDefaultIndex: false
+generated: true
+---
+
+import MemberInfo from '@site/src/components/MemberInfo';
+import GenerationInfo from '@site/src/components/GenerationInfo';
+import MemberDescription from '@site/src/components/MemberDescription';
+
+<!-- This file was generated from the CommandKit source. Do not modify. Instead, re-run the "docgen" script -->
+
+
+## CollapsibleItem
+
+<GenerationInfo sourceFile="packages/commandkit/src/components/display/collapsible.ts" sourceLine="77" packageName="commandkit" />
+
+Represents an item in a components v2 collapsible component
+
+
+
+*Example*
+
+```tsx
+import { CollapsibleItem, TextDisplay } from 'commandkit';
+
+const item = (
+<CollapsibleItem label="Details" description="Expandable details" expanded>
+<TextDisplay>Some expandable content</TextDisplay>
+</CollapsibleItem>
+);
+```
+
+```ts title="Signature"
+function CollapsibleItem(props: CollapsibleItemProps): CollapsibleItemBuilder
+```
+Parameters
+
+### props
+
+<MemberInfo kind="parameter" type={`<a href='/docs/api-reference/commandkit/interfaces/collapsible-item-props#collapsibleitemprops'>CollapsibleItemProps</a>`} />
+

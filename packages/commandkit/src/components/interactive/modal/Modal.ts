@@ -3,6 +3,8 @@ import {
   TextInputStyle,
   FileUploadComponentData,
   FileUploadBuilder,
+  ColorPickerComponentData,
+  ColorPickerBuilder,
 } from 'discord.js';
 import { MaybeArray } from '../../common/types';
 import {
@@ -198,4 +200,38 @@ export function FileUpload(props: FileUploadProps): FileUploadBuilder {
   }
 
   return file;
+}
+
+export interface ColorPickerProps extends Omit<
+  ColorPickerComponentData,
+  'type' | 'required'
+> {
+  id?: number;
+  required?: boolean;
+}
+
+/**
+ * The color picker component.
+ * @param props The color picker properties.
+ * @returns The commandkit element.
+ * @example <ColorPicker customId="color" />
+ */
+export function ColorPicker(props: ColorPickerProps): ColorPickerBuilder {
+  const color = new ColorPickerBuilder();
+
+  applyId(props, color);
+
+  if (props.customId != null) {
+    color.setCustomId(props.customId);
+  }
+
+  if (props.required != null) {
+    color.setRequired(props.required);
+  }
+
+  if (props.default != null) {
+    color.setDefaultColor(props.default);
+  }
+
+  return color;
 }

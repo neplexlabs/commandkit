@@ -20,6 +20,7 @@ import {
   Colors,
   MessageFlags,
   SeparatorSpacingSize,
+  ThumbnailSize,
 } from 'discord.js';
 
 export const command: CommandData = {
@@ -54,7 +55,10 @@ export const chatInput: ChatInputCommand = async (ctx) => {
       <TextDisplay content="# CommandKit Components v2 test" />
       <Section>
         <TextDisplay content="This is a section" />
-        <Thumbnail url="https://cdn.discordapp.com/embed/avatars/0.png" />
+        <Thumbnail
+          url="https://cdn.discordapp.com/embed/avatars/0.png"
+          size={ThumbnailSize.Large}
+        />
       </Section>
       <Separator spacing={SeparatorSpacingSize.Large} />
       <Section>

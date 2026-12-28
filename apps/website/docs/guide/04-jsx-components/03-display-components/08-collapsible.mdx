@@ -1,0 +1,64 @@
+---
+title: Collapsible
+---
+
+The `Collapsible` component groups expandable items. Each item is created with `CollapsibleItem`.
+
+## Basic usage
+
+```tsx title="src/app/commands/collapsible-example.tsx"
+import {
+  type ChatInputCommand,
+  Collapsible,
+  CollapsibleItem,
+  Container,
+  TextDisplay,
+} from 'commandkit';
+import { Colors, MessageFlags } from 'discord.js';
+
+export const chatInput: ChatInputCommand = async ({ interaction }) => {
+  const container = (
+    <Container accentColor={Colors.Blue}>
+      <Collapsible>
+        <CollapsibleItem label="Details">
+          <TextDisplay>
+            Additional details are hidden until expanded.
+          </TextDisplay>
+        </CollapsibleItem>
+      </Collapsible>
+    </Container>
+  );
+
+  await interaction.reply({
+    components: [container],
+    flags: MessageFlags.IsComponentsV2,
+  });
+};
+```
+
+## Expanded items
+
+Set `expanded` to open a collapsible item when the component is rendered:
+
+```tsx
+<Collapsible>
+  <CollapsibleItem label="Server Status" description="Current status" expanded>
+    <TextDisplay>All systems operational.</TextDisplay>
+  </CollapsibleItem>
+</Collapsible>
+```
+
+## Multiple items
+
+A collapsible component can contain multiple items:
+
+```tsx
+<Collapsible>
+  <CollapsibleItem label="Overview">
+    <TextDisplay>Overview content</TextDisplay>
+  </CollapsibleItem>
+  <CollapsibleItem label="Statistics" description="Usage statistics">
+    <TextDisplay>Current usage information</TextDisplay>
+  </CollapsibleItem>
+</Collapsible>
+```

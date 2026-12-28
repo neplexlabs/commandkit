@@ -2,6 +2,7 @@ import {
   ButtonBuilder,
   SectionBuilder,
   TextDisplayBuilder,
+  ThumbnailSize,
   ThumbnailBuilder,
 } from 'discord.js';
 import { applyId } from './common';
@@ -53,6 +54,7 @@ export interface ThumbnailProps {
   description?: string;
   spoiler?: boolean;
   url: string;
+  size?: ThumbnailSize;
 }
 
 /**
@@ -72,6 +74,10 @@ export function Thumbnail(props: ThumbnailProps) {
     id: props.id,
     media: { url: props.url },
   });
+
+  if (props.size != null) {
+    thumbnail.setSize(props.size);
+  }
 
   return thumbnail;
 }

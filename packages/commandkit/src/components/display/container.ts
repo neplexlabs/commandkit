@@ -2,6 +2,7 @@ import {
   ActionRowBuilder,
   ColorResolvable,
   ComponentBuilder,
+  CollapsibleBuilder,
   ContainerBuilder,
   ContainerComponentData,
   FileBuilder,
@@ -62,6 +63,10 @@ export function Container(props: ContainerProps): ContainerBuilder {
 
       if (child instanceof ActionRowBuilder) {
         container.addActionRowComponents(child);
+      }
+
+      if (child instanceof CollapsibleBuilder) {
+        container.addCollapsibleComponents(child);
       }
 
       if (child instanceof SeparatorBuilder) {

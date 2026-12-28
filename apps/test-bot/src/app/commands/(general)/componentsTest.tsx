@@ -1,5 +1,7 @@
 import {
   ChatInputCommand,
+  Collapsible,
+  CollapsibleItem,
   CommandData,
   CommandMetadataFunction,
   Container,
@@ -23,6 +25,14 @@ export const chatInput: ChatInputCommand = async (ctx) => {
   const container = (
     <Container accentColor={Colors.Fuchsia}>
       <TextDisplay content="# CommandKit Components v2 test" />
+      <Collapsible>
+        <CollapsibleItem label="Some content">
+          <TextDisplay content="Hello world!" />
+        </CollapsibleItem>
+        <CollapsibleItem label="Some content 2" expanded>
+          <TextDisplay content="Hello world!" />
+        </CollapsibleItem>
+      </Collapsible>
     </Container>
   );
 
@@ -36,6 +46,14 @@ export const message: MessageCommand = async (ctx) => {
   const container = (
     <Container accentColor={Colors.Fuchsia}>
       <TextDisplay content="# CommandKit Components v2 test" />
+      <Collapsible>
+        <CollapsibleItem label="Some content">
+          <TextDisplay content="Hello world!" />
+        </CollapsibleItem>
+        <CollapsibleItem label="Some content 2">
+          <TextDisplay content="Hello world!" />
+        </CollapsibleItem>
+      </Collapsible>
     </Container>
   );
 

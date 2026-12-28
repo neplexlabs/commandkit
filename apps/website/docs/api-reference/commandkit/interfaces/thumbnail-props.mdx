@@ -13,7 +13,7 @@ import MemberDescription from '@site/src/components/MemberDescription';
 
 ## ThumbnailProps
 
-<GenerationInfo sourceFile="packages/commandkit/src/components/display/section.ts" sourceLine="51" packageName="commandkit" />
+<GenerationInfo sourceFile="packages/commandkit/src/components/display/section.ts" sourceLine="52" packageName="commandkit" />
 
 Represents the properties for a thumbnail component.
 
@@ -23,6 +23,7 @@ interface ThumbnailProps {
     description?: string;
     spoiler?: boolean;
     url: string;
+    size?: ThumbnailSize;
 }
 ```
 
@@ -48,6 +49,11 @@ interface ThumbnailProps {
 <MemberInfo kind="property" type={`string`}   />
 
 
+### size
+
+<MemberInfo kind="property" type={`ThumbnailSize`}   />
+
+The thumbnail size.
 
 
 </div>
