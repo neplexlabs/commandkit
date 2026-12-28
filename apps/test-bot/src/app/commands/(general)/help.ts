@@ -2,18 +2,12 @@ import { CommandData, ChatInputCommand } from 'commandkit';
 import { redEmbedColor } from '@/feature-flags/red-embed-color';
 import { toMessageRoute, toSlashRoute } from '@/utils/hierarchical-demo';
 import { Colors } from 'discord.js';
+import botPackage from '../../../../package.json' with { type: 'json' };
 
 export const command: CommandData = {
   name: 'help',
   description: 'This is a help command.',
 };
-
-function $botVersion(): string {
-  'use macro';
-  const { join } = require('node:path');
-  const path = join(process.cwd(), 'package.json');
-  return require(path).version;
-}
 
 export const chatInput: ChatInputCommand = async (ctx) => {
   const showRedColor = await redEmbedColor();
@@ -21,7 +15,7 @@ export const chatInput: ChatInputCommand = async (ctx) => {
   const { interaction } = ctx;
   await interaction.deferReply();
 
-  const botVersion = $botVersion();
+  const botVersion = botPackage.version;
 
   let i = 1;
   const commands = ctx.commandkit.commandHandler

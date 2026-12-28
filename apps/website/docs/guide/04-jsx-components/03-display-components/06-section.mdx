@@ -14,7 +14,7 @@ import {
   TextDisplay,
   Thumbnail,
 } from 'commandkit';
-import { MessageFlags } from 'discord.js';
+import { MessageFlags, ThumbnailSize } from 'discord.js';
 
 export const chatInput: ChatInputCommand = async ({ interaction }) => {
   const section = (
@@ -26,6 +26,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
       <Thumbnail
         url="https://cdn.discordapp.com/embed/avatars/0.png"
         description="Discord avatar"
+        size={ThumbnailSize.Small}
       />
     </Section>
   );
@@ -36,3 +37,21 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
   });
 };
 ```
+
+## Thumbnail sizes
+
+Thumbnails accept a `size` prop from Discord.js's `ThumbnailSize` enum:
+
+```tsx
+import { Thumbnail } from 'commandkit';
+import { ThumbnailSize } from 'discord.js';
+
+<Thumbnail
+  url="https://cdn.discordapp.com/embed/avatars/0.png"
+  description="Small Discord avatar"
+  size={ThumbnailSize.Small}
+/>;
+```
+
+Available sizes are `LargeResponsive`, `Large`, `MediumResponsive`,
+`Medium`, and `Small`.
